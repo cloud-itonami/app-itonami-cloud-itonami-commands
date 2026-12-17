@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-commands" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-commands-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.itonamicommandsurface" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.commands" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiCommands" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Itonami Command Surface Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Models the command surface of cloud-itonami-app: what operators can name, how names resolve to commands, and what a repository is allowed to say about its own bot." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/itonami-command-surface-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "COMMANDS Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "COMMANDS: cloud-itonami-commands" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ContentAddressedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "commandsToRepositoryAnchor",
+    "fromObject": "CommandsSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "commandsToCanonicalParent",
+    "fromObject": "CommandsSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 1 as const;
+export const SDK_PACKAGE_NAME = "@itonami/commands-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CommandSurface": "commandId",
-  "RepositoryProfile": "profileId",
-  "CliAlias": "aliasId",
-  "AppDefaults": "defaultsId",
-  "KotobaComponent": "componentId",
-  "ParityGate": "gateId"
+  "CommandsSchemeEntry": "schemeEntryId",
+  "CommandsConceptNode": "conceptNodeId",
+  "CommandsCrosswalkEdge": "crosswalkEdgeId",
+  "CommandsReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-command-surface": {
-    "objectType": "CommandSurface",
-    "primaryKey": "commandId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "CommandsSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "admit-repository-profile": {
-    "objectType": "RepositoryProfile",
-    "primaryKey": "profileId"
+  "register-concept-node": {
+    "objectType": "CommandsConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "review-cli-alias": {
-    "objectType": "CliAlias",
-    "primaryKey": "aliasId"
-  },
-  "build-kotoba-component": {
-    "objectType": "KotobaComponent",
-    "primaryKey": "componentId"
-  },
-  "run-parity-gate": {
-    "objectType": "ParityGate",
-    "primaryKey": "gateId"
-  },
-  "sync-app-defaults": {
-    "objectType": "AppDefaults",
-    "primaryKey": "defaultsId"
+  "record-crosswalk-edge": {
+    "objectType": "CommandsCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

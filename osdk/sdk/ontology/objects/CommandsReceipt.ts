@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KotobaComponent } from './KotobaComponent.js';
+import type { CommandsSchemeEntry } from './CommandsSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ParityGate {
+export namespace CommandsReceipt {
   export type PropertyKeys =
-    | 'componentId'
-    | 'coveragePercent'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gateId'
-    | 'gateName'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'lastRunAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly component: $SingleLinkAccessor<KotobaComponent>;
+    readonly schemeEntry: $SingleLinkAccessor<CommandsSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoveragePercent'
-     */
-    readonly coveragePercent: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +64,45 @@ export namespace ParityGate {
     /**
      *   property status: active
      *
-     *   display name: 'GateId'
-     */
-    readonly gateId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'GateName'
-     */
-    readonly gateName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ParityGate {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ParityGate, ParityGate.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CommandsReceipt, CommandsReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ParityGate.Props = keyof ParityGate.Props,
-  > = $Osdk.Instance<ParityGate, OPTIONS, K>;
+    K extends keyof CommandsReceipt.Props = keyof CommandsReceipt.Props,
+  > = $Osdk.Instance<CommandsReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ParityGate.Props = keyof ParityGate.Props,
+    K extends keyof CommandsReceipt.Props = keyof CommandsReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ParityGate extends $ObjectTypeDefinition {
+export interface CommandsReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ParityGate';
-  primaryKeyApiName: 'gateId';
+  apiName: 'CommandsReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ParityGate.ObjectSet;
-    props: ParityGate.Props;
-    linksType: ParityGate.Links;
-    strictProps: ParityGate.StrictProps;
-    requiredProps: 'gateId';
-    apiName: 'ParityGate';
-    description: 'A test gate ensuring Kotoba components produce identical results to their Clojure ORACLE counterparts.';
-    displayName: 'Parity Gate';
+    objectSet: CommandsReceipt.ObjectSet;
+    props: CommandsReceipt.Props;
+    linksType: CommandsReceipt.Links;
+    strictProps: CommandsReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'CommandsReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for COMMANDS.';
+    displayName: 'COMMANDS Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface ParityGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      component: $ObjectMetadata.Link<KotobaComponent, false>;
+      schemeEntry: $ObjectMetadata.Link<CommandsSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'gateId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'CanonicalTargetId'
        */
-      componentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoveragePercent'
-       */
-      coveragePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +199,45 @@ export interface ParityGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateId'
-       */
-      gateId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GateName'
-       */
-      gateName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'OntologyVerificationState'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'ReceiptId'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ParityGate extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ParityGate';
+    rid: 'ri.CommandsReceipt';
     status: 'ACTIVE';
-    titleProperty: 'gateId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ParityGate = {
+export const CommandsReceipt = {
   type: 'object',
-  apiName: 'ParityGate',
+  apiName: 'CommandsReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'gateId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ParityGate',
+    rid: 'ri.CommandsReceipt',
   },
-} satisfies ParityGate & { internalDoNotUseMetadata: { rid: string } } as ParityGate;
+} satisfies CommandsReceipt & { internalDoNotUseMetadata: { rid: string } } as CommandsReceipt;

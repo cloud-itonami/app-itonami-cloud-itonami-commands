@@ -8,13 +8,19 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace syncAppDefaults {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    configKey: {
-      displayName: 'ConfigKey';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,14 +29,8 @@ export namespace syncAppDefaults {
       nullable: false;
       type: 'timestamp';
     };
-    defaultsId: {
-      displayName: 'DefaultsId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    defaultValue: {
-      displayName: 'DefaultValue';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +53,35 @@ export namespace syncAppDefaults {
       nullable: false;
       type: 'string';
     };
-    isOverridable: {
-      displayName: 'IsOverridable';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'string';
     };
-    overrideCount: {
-      displayName: 'OverrideCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,16 +98,16 @@ export namespace syncAppDefaults {
   };
 
   /**
-   * Synchronizes the application configuration defaults from the defaults.edn resource file.
+   * Record a verified crosswalk edge from COMMANDS.
    */
   export interface Params {
-    readonly configKey: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly defaultsId: ActionParam.PrimitiveType<'string'>;
-
-    readonly defaultValue: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +115,15 @@ export namespace syncAppDefaults {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOverridable: ActionParam.PrimitiveType<'boolean'>;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly overrideCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +133,70 @@ export namespace syncAppDefaults {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synchronizes the application configuration defaults from the defaults.edn resource file.
+     * Record a verified crosswalk edge from COMMANDS.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: syncAppDefaults.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<syncAppDefaults.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Synchronizes the application configuration defaults from the defaults.edn resource file.
+ * Record a verified crosswalk edge from COMMANDS.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} configKey
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} defaultsId
- * @param {ActionParam.PrimitiveType<"string">} defaultValue
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isOverridable
- * @param {ActionParam.PrimitiveType<"integer">} [overrideCount]
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface syncAppDefaults extends ActionDefinition<syncAppDefaults.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'syncAppDefaults';
-    description: 'Synchronizes the application configuration defaults from the defaults.edn resource file.';
-    displayName: 'Sync App Defaults';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from COMMANDS.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      AppDefaults: {
+      CommandsCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: syncAppDefaults.ParamsDefinition;
-    rid: 'ri.action.sync-app-defaults';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'sync-app-defaults';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: syncAppDefaults.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'syncAppDefaults';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'sync-app-defaults';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const syncAppDefaults: syncAppDefaults = {
-  apiName: 'syncAppDefaults',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'sync-app-defaults',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

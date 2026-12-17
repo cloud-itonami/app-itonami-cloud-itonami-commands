@@ -2,121 +2,95 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.itonamicommandsurface.ontology
+(ontology cloud.itonami.commands.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :confirmed)
+  (:as-of "2026-12-17")
   (:authority "cloud-itonami/app-itonami-cloud-itonami-commands")
-  (:iri-base "https://itonami.cloud/ns/itonami-command-surface#")
+  (:iri-base "https://itonami.cloud/ns/commands#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :itonami-command-surface/CommandSurface
+  (class :commands/CommandsSchemeEntry
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-command-surface/DomainGovernedArtifact])
-    (:primary-key :itonami-command-surface/commandId)
-    (:required [:itonami-command-surface/commandId :itonami-command-surface/commandName :itonami-command-surface/resolvedPath :itonami-command-surface/hasFlags :itonami-command-surface/aliasCount :itonami-command-surface/lastSyncedAt :itonami-command-surface/profileId :itonami-command-surface/defaultsId])
-    (:invariant "Every command name must resolve to exactly one canonical command via longest-prefix match; ambiguous prefixes must be rejected.")
-    (:meaning "Pure oracle namespace providing longest-prefix command resolution, path templating, flag parsing, and alias expansion without JVM dependency"))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :commands/schemeEntryId)
+    (:required [:commands/schemeEntryId :commands/schemeCode :commands/canonicalParentScheme :commands/codebookDigest :commands/revisionLabel])
+    (:invariant "Confirmed deterministically from official codebook + itonami/ontology/oac-keisan-shushu.kotoba.")
+    (:meaning "Canonical scheme entry implementing oac.ContentAddressedArtifact (COMMANDS)"))
 
-  (class :itonami-command-surface/RepositoryProfile
+  (class :commands/CommandsConceptNode
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-command-surface/DomainGovernedArtifact])
-    (:primary-key :itonami-command-surface/profileId)
-    (:required [:itonami-command-surface/profileId :itonami-command-surface/repoName :itonami-command-surface/admitted :itonami-command-surface/botName :itonami-command-surface/profileVersion :itonami-command-surface/lastModifiedAt])
-    (:invariant "A repository profile is admitted if and only if its declared bot name appears in the reviewed alias table; otherwise it is refused.")
-    (:meaning "Pure oracle namespace for reading and validating .itonami/profile.edn, determining admission or refusal by repository name."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :commands/conceptNodeId)
+    (:required [:commands/conceptNodeId :commands/classificationCode :commands/canonicalLabel :commands/hierarchyDepth :commands/parentConceptCode :commands/schemeEntryId])
+    (:invariant "Every concept node binds to a schemeEntryId and official classificationCode.")
+    (:meaning "Individual node in COMMANDS hierarchy"))
 
-  (class :itonami-command-surface/CliAlias
+  (class :commands/CommandsCrosswalkEdge
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-command-surface/DomainGovernedArtifact])
-    (:primary-key :itonami-command-surface/aliasId)
-    (:required [:itonami-command-surface/aliasId :itonami-command-surface/aliasName :itonami-command-surface/canonicalCommand :itonami-command-surface/isReviewed :itonami-command-surface/reviewScore :itonami-command-surface/commandId])
-    (:invariant "The host must never invoke JVM-dependent code paths; all command resolution occurs within the WASM component boundary.")
-    (:meaning "Host-side bridge (browser-host.mjs or nbb shim) that loads compiled WASM components and dispatches commands through the oracle interface."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :commands/crosswalkEdgeId)
+    (:required [:commands/crosswalkEdgeId :commands/targetSchemeCode :commands/targetConceptCode :commands/mappingRelation :commands/conceptNodeId])
+    (:invariant "Crosswalk edges carry non-empty targetSchemeCode and explicit mappingRelation.")
+    (:meaning "Cross-scheme semantic mapping edge for COMMANDS"))
 
-  (class :itonami-command-surface/AppDefaults
+  (class :commands/CommandsReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-command-surface/DomainGovernedArtifact])
-    (:primary-key :itonami-command-surface/defaultsId)
-    (:required [:itonami-command-surface/defaultsId :itonami-command-surface/configKey :itonami-command-surface/defaultValue :itonami-command-surface/isOverridable :itonami-command-surface/overrideCount])
-    (:invariant "For any given command invocation, the Kotoba component and the Clojure ORACLE must produce byte-identical output; divergence is a blocking f")
-    (:meaning "Test oracle that compares Kotoba component outputs against Clojure ORACLE results for identical inputs across all registered commands."))
+    (:implements [:gov/DomainGovernedArtifact :oac/ContentAddressedArtifact])
+    (:verification-state :confirmed)
+    (:primary-key :commands/receiptId)
+    (:required [:commands/receiptId :commands/rootCid :commands/storageBackend :commands/verifiedAt :commands/schemeEntryId])
+    (:invariant "r2Used=false; every receipt records a valid CIDv1 rootCid.")
+    (:meaning "Content-addressed Backblaze B2 persistence receipt for COMMANDS"))
 
-  (class :itonami-command-surface/KotobaComponent
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-command-surface/DomainGovernedArtifact])
-    (:primary-key :itonami-command-surface/componentId)
-    (:required [:itonami-command-surface/componentId :itonami-command-surface/componentName :itonami-command-surface/sourceNamespace :itonami-command-surface/targetFormat :itonami-command-surface/parityVerified :itonami-command-surface/buildTimestamp :itonami-command-surface/profileId])
-    (:invariant "Defaults are resolved in strict precedence order: repository profile > environment override > app default; no default may be silently droppe")
-    (:meaning "Resolves configuration defaults from defaults.edn, applying override precedence rules for repository-specific and environment-specific value"))
+  (relation :commands/schemeToConceptNodes
+    (:from :commands/CommandsSchemeEntry)
+    (:to :commands/CommandsConceptNode)
+    (:foreign-key :commands/schemeEntryId))
 
-  (class :itonami-command-surface/ParityGate
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-command-surface/DomainGovernedArtifact])
-    (:primary-key :itonami-command-surface/gateId)
-    (:required [:itonami-command-surface/gateId :itonami-command-surface/gateName :itonami-command-surface/coveragePercent :itonami-command-surface/isBlocking :itonami-command-surface/lastRunAt :itonami-command-surface/componentId])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A test gate ensuring Kotoba components produce identical results to their Clojure ORACLE counterparts."))
+  (relation :commands/conceptToCrosswalkEdges
+    (:from :commands/CommandsConceptNode)
+    (:to :commands/CommandsCrosswalkEdge)
+    (:foreign-key :commands/conceptNodeId))
 
-  (relation :itonami-command-surface/commandHasAlias
-    (:from :itonami-command-surface/CommandSurface)
-    (:to :itonami-command-surface/CliAlias)
-    (:foreign-key :itonami-command-surface/commandId))
+  (relation :commands/schemeToReceipts
+    (:from :commands/CommandsSchemeEntry)
+    (:to :commands/CommandsReceipt)
+    (:foreign-key :commands/schemeEntryId))
 
-  (relation :itonami-command-surface/repositoryHasProfile
-    (:from :itonami-command-surface/RepositoryProfile)
-    (:to :itonami-command-surface/CommandSurface)
-    (:foreign-key :itonami-command-surface/profileId))
+  (cross-relation :commands/commandsToRepositoryAnchor
+    (:from :commands/CommandsSchemeEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :commands/repositoryAnchorId))
 
-  (relation :itonami-command-surface/componentVerifiedByGate
-    (:from :itonami-command-surface/KotobaComponent)
-    (:to :itonami-command-surface/ParityGate)
-    (:foreign-key :itonami-command-surface/componentId))
+  (cross-relation :commands/commandsToCanonicalParent
+    (:from :commands/CommandsSchemeEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/BunruiTaikeiScheme)
+    (:foreign-key :commands/canonicalTargetId))
 
-  (relation :itonami-command-surface/appDefaultsForCommand
-    (:from :itonami-command-surface/AppDefaults)
-    (:to :itonami-command-surface/CommandSurface)
-    (:foreign-key :itonami-command-surface/defaultsId))
-
-  (relation :itonami-command-surface/profileDeclaresBot
-    (:from :itonami-command-surface/RepositoryProfile)
-    (:to :itonami-command-surface/KotobaComponent)
-    (:foreign-key :itonami-command-surface/profileId))
-
-  (action :itonami-command-surface/register-command-surface
-    (:target :itonami-command-surface/CommandSurface)
+  (action :commands/confirm-taxonomy-scheme
+    (:target :commands/CommandsSchemeEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new command entry in the command surface table from the app's route definitions."))
+    (:meaning "Confirm COMMANDS scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run."))
 
-  (action :itonami-command-surface/admit-repository-profile
-    (:target :itonami-command-surface/RepositoryProfile)
+  (action :commands/register-concept-node
+    (:target :commands/CommandsConceptNode)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Admits or refuses a repository profile by name, validating it against the command surface."))
+    (:meaning "Deterministically register a COMMANDS concept node from the official codebook."))
 
-  (action :itonami-command-surface/review-cli-alias
-    (:target :itonami-command-surface/CliAlias)
+  (action :commands/record-crosswalk-edge
+    (:target :commands/CommandsCrosswalkEdge)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a CLI alias entry as reviewed or unreviewed, updating the review score."))
-
-  (action :itonami-command-surface/build-kotoba-component
-    (:target :itonami-command-surface/KotobaComponent)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Triggers a JVM-free Kotoba build for the specified component namespace."))
-
-  (action :itonami-command-surface/run-parity-gate
-    (:target :itonami-command-surface/ParityGate)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Executes the parity gate test comparing Kotoba output against the Clojure ORACLE."))
-
-  (action :itonami-command-surface/sync-app-defaults
-    (:target :itonami-command-surface/AppDefaults)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Synchronizes the application configuration defaults from the defaults.edn resource file."))
+    (:meaning "Record a verified crosswalk edge from COMMANDS."))
 
 )

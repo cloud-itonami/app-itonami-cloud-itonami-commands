@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CliAlias } from './CliAlias.js';
-import type { RepositoryProfile } from './RepositoryProfile.js';
-import type { AppDefaults } from './AppDefaults.js';
+import type { CommandsSchemeEntry } from './CommandsSchemeEntry.js';
+import type { CommandsCrosswalkEdge } from './CommandsCrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,60 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CommandSurface {
+export namespace CommandsConceptNode {
   export type PropertyKeys =
-    | 'aliasCount'
-    | 'commandId'
-    | 'commandName'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'defaultsId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasFlags'
-    | 'lastSyncedAt'
-    | 'profileId'
-    | 'resolvedPath'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly aliases: CliAlias.ObjectSet;
-    readonly defaultsEntry: $SingleLinkAccessor<AppDefaults>;
-    readonly profile: $SingleLinkAccessor<RepositoryProfile>;
+    readonly crosswalkEdges: CommandsCrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<CommandsSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AliasCount'
+     *   display name: 'CanonicalLabel'
      */
-    readonly aliasCount: $PropType['integer'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommandId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commandId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommandName'
+     *   display name: 'ClassificationCode'
      */
-    readonly commandName: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DefaultsId'
-     */
-    readonly defaultsId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,27 +91,33 @@ export namespace CommandSurface {
     /**
      *   property status: active
      *
-     *   display name: 'HasFlags'
+     *   display name: 'HierarchyDepth'
      */
-    readonly hasFlags: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly profileId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedPath'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolvedPath: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,35 +133,35 @@ export namespace CommandSurface {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CommandSurface, CommandSurface.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CommandsConceptNode, CommandsConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommandSurface.Props = keyof CommandSurface.Props,
-  > = $Osdk.Instance<CommandSurface, OPTIONS, K>;
+    K extends keyof CommandsConceptNode.Props = keyof CommandsConceptNode.Props,
+  > = $Osdk.Instance<CommandsConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CommandSurface.Props = keyof CommandSurface.Props,
+    K extends keyof CommandsConceptNode.Props = keyof CommandsConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CommandSurface extends $ObjectTypeDefinition {
+export interface CommandsConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CommandSurface';
-  primaryKeyApiName: 'commandId';
+  apiName: 'CommandsConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CommandSurface.ObjectSet;
-    props: CommandSurface.Props;
-    linksType: CommandSurface.Links;
-    strictProps: CommandSurface.StrictProps;
-    requiredProps: 'commandId';
-    apiName: 'CommandSurface';
-    description: 'A named command entry in the itonami command table, resolved by longest-prefix match with path templating, flags, and aliases.';
-    displayName: 'Command Surface';
+    objectSet: CommandsConceptNode.ObjectSet;
+    props: CommandsConceptNode.Props;
+    linksType: CommandsConceptNode.Links;
+    strictProps: CommandsConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'CommandsConceptNode';
+    description: 'Deterministic classification node implementing oac.ContentAddressedArtifact.';
+    displayName: 'COMMANDS Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,50 +169,49 @@ export interface CommandSurface extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      aliases: $ObjectMetadata.Link<CliAlias, true>;
-      defaultsEntry: $ObjectMetadata.Link<AppDefaults, false>;
-      profile: $ObjectMetadata.Link<RepositoryProfile, false>;
+      crosswalkEdges: $ObjectMetadata.Link<CommandsCrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<CommandsSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'commandId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AliasCount'
+       *   display name: 'CanonicalLabel'
        */
-      aliasCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommandId'
+       *   display name: 'CanonicalTargetId'
        */
-      commandId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommandName'
+       *   display name: 'ClassificationCode'
        */
-      commandName: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DefaultsId'
-       */
-      defaultsId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,27 +233,33 @@ export interface CommandSurface extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasFlags'
+       *   display name: 'HierarchyDepth'
        */
-      hasFlags: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'ParentConceptCode'
        */
-      profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedPath'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolvedPath: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +273,21 @@ export interface CommandSurface extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CommandSurface';
+    rid: 'ri.CommandsConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'commandId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CommandSurface = {
+export const CommandsConceptNode = {
   type: 'object',
-  apiName: 'CommandSurface',
+  apiName: 'CommandsConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'commandId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CommandSurface',
+    rid: 'ri.CommandsConceptNode',
   },
-} satisfies CommandSurface & { internalDoNotUseMetadata: { rid: string } } as CommandSurface;
+} satisfies CommandsConceptNode & { internalDoNotUseMetadata: { rid: string } } as CommandsConceptNode;
