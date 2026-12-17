@@ -1,6 +1,6 @@
-export { AppDefaults } from './objects/AppDefaults.js';
-export { CliAlias } from './objects/CliAlias.js';
-export { CommandSurface } from './objects/CommandSurface.js';
-export { KotobaComponent } from './objects/KotobaComponent.js';
-export { ParityGate } from './objects/ParityGate.js';
-export { RepositoryProfile } from './objects/RepositoryProfile.js';
+export { CommandsConceptNode } from './objects/CommandsConceptNode.js';
+export { CommandsCrosswalkEdge } from './objects/CommandsCrosswalkEdge.js';
+export { CommandsReceipt } from './objects/CommandsReceipt.js';
+export { CommandsSchemeEntry } from './objects/CommandsSchemeEntry.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

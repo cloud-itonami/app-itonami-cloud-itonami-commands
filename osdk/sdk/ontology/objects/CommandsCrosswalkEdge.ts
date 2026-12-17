@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CommandSurface } from './CommandSurface.js';
-import type { KotobaComponent } from './KotobaComponent.js';
+import type { CommandsConceptNode } from './CommandsConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RepositoryProfile {
+export namespace CommandsCrosswalkEdge {
   export type PropertyKeys =
-    | 'admitted'
-    | 'botName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModifiedAt'
-    | 'profileId'
-    | 'profileVersion'
-    | 'repoName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly admittedCommands: CommandSurface.ObjectSet;
-    readonly botComponents: KotobaComponent.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<CommandsConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Admitted'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly admitted: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BotName'
+     *   display name: 'ConceptNodeId'
      */
-    readonly botName: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace RepositoryProfile {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly profileId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileVersion: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepoName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly repoName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace RepositoryProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RepositoryProfile, RepositoryProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CommandsCrosswalkEdge, CommandsCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepositoryProfile.Props = keyof RepositoryProfile.Props,
-  > = $Osdk.Instance<RepositoryProfile, OPTIONS, K>;
+    K extends keyof CommandsCrosswalkEdge.Props = keyof CommandsCrosswalkEdge.Props,
+  > = $Osdk.Instance<CommandsCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RepositoryProfile.Props = keyof RepositoryProfile.Props,
+    K extends keyof CommandsCrosswalkEdge.Props = keyof CommandsCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RepositoryProfile extends $ObjectTypeDefinition {
+export interface CommandsCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RepositoryProfile';
-  primaryKeyApiName: 'profileId';
+  apiName: 'CommandsCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RepositoryProfile.ObjectSet;
-    props: RepositoryProfile.Props;
-    linksType: RepositoryProfile.Links;
-    strictProps: RepositoryProfile.StrictProps;
-    requiredProps: 'profileId';
-    apiName: 'RepositoryProfile';
-    description: 'The .itonami/profile.edn admitted or refused by name for a given repository.';
-    displayName: 'Repository Profile';
+    objectSet: CommandsCrosswalkEdge.ObjectSet;
+    props: CommandsCrosswalkEdge.Props;
+    linksType: CommandsCrosswalkEdge.Links;
+    strictProps: CommandsCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'CommandsCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting COMMANDS concepts to external registries.';
+    displayName: 'COMMANDS Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +160,42 @@ export interface RepositoryProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      admittedCommands: $ObjectMetadata.Link<CommandSurface, true>;
-      botComponents: $ObjectMetadata.Link<KotobaComponent, true>;
+      sourceConcept: $ObjectMetadata.Link<CommandsConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'profileId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Admitted'
+       *   display name: 'CanonicalTargetId'
        */
-      admitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BotName'
+       *   display name: 'ConceptNodeId'
        */
-      botName: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface RepositoryProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'MappingRelation'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'OntologyVerificationState'
        */
-      profileId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepoName'
+       *   display name: 'TargetConceptCode'
        */
-      repoName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface RepositoryProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RepositoryProfile';
+    rid: 'ri.CommandsCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'profileId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RepositoryProfile = {
+export const CommandsCrosswalkEdge = {
   type: 'object',
-  apiName: 'RepositoryProfile',
+  apiName: 'CommandsCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'profileId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RepositoryProfile',
+    rid: 'ri.CommandsCrosswalkEdge',
   },
-} satisfies RepositoryProfile & { internalDoNotUseMetadata: { rid: string } } as RepositoryProfile;
+} satisfies CommandsCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as CommandsCrosswalkEdge;

@@ -8,23 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerCommandSurface {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    aliasCount: {
-      displayName: 'AliasCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    commandId: {
-      displayName: 'CommandId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    commandName: {
-      displayName: 'CommandName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -34,12 +40,6 @@ export namespace registerCommandSurface {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    defaultsId: {
-      displayName: 'DefaultsId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,28 +59,34 @@ export namespace registerCommandSurface {
       nullable: false;
       type: 'string';
     };
-    hasFlags: {
-      displayName: 'HasFlags';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'integer';
     };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    profileId: {
-      displayName: 'ProfileId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    resolvedPath: {
-      displayName: 'ResolvedPath';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -98,18 +104,18 @@ export namespace registerCommandSurface {
   };
 
   /**
-   * Registers a new command entry in the command surface table from the app's route definitions.
+   * Deterministically register a COMMANDS concept node from the official codebook.
    */
   export interface Params {
-    readonly aliasCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly commandId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly commandName: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly defaultsId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -117,13 +123,15 @@ export namespace registerCommandSurface {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasFlags: ActionParam.PrimitiveType<'boolean'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly profileId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resolvedPath: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace registerCommandSurface {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new command entry in the command surface table from the app's route definitions.
+     * Deterministically register a COMMANDS concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerCommandSurface.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerCommandSurface.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Registers a new command entry in the command surface table from the app's route definitions.
+ * Deterministically register a COMMANDS concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [aliasCount]
- * @param {ActionParam.PrimitiveType<"string">} commandId
- * @param {ActionParam.PrimitiveType<"string">} commandName
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [defaultsId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} hasFlags
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} [profileId]
- * @param {ActionParam.PrimitiveType<"string">} resolvedPath
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerCommandSurface extends ActionDefinition<registerCommandSurface.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerCommandSurface';
-    description: "Registers a new command entry in the command surface table from the app's route definitions.";
-    displayName: 'Register Command Surface';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a COMMANDS concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CommandSurface: {
+      CommandsConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerCommandSurface.ParamsDefinition;
-    rid: 'ri.action.register-command-surface';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-command-surface';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: registerCommandSurface.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'registerCommandSurface';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'register-command-surface';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerCommandSurface: registerCommandSurface = {
-  apiName: 'registerCommandSurface',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'register-command-surface',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

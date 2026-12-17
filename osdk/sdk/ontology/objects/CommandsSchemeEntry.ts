@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ParityGate } from './ParityGate.js';
-import type { RepositoryProfile } from './RepositoryProfile.js';
+import type { CommandsConceptNode } from './CommandsConceptNode.js';
+import type { CommandsReceipt } from './CommandsReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KotobaComponent {
+export namespace CommandsSchemeEntry {
   export type PropertyKeys =
-    | 'buildTimestamp'
-    | 'componentId'
-    | 'componentName'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'parityVerified'
-    | 'profileId'
-    | 'sourceNamespace'
-    | 'targetFormat'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly declaringProfile: $SingleLinkAccessor<RepositoryProfile>;
-    readonly verificationGates: ParityGate.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: CommandsConceptNode.ObjectSet;
+    readonly persistenceReceipts: CommandsReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BuildTimestamp'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly buildTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentName'
+     *   display name: 'CodebookDigest'
      */
-    readonly componentName: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +88,33 @@ export namespace KotobaComponent {
     /**
      *   property status: active
      *
-     *   display name: 'ParityVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly parityVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceNamespace'
+     *   display name: 'RevisionLabel'
      */
-    readonly sourceNamespace: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetFormat'
+     *   display name: 'SchemeCode'
      */
-    readonly targetFormat: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace KotobaComponent {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KotobaComponent, KotobaComponent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CommandsSchemeEntry, CommandsSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotobaComponent.Props = keyof KotobaComponent.Props,
-  > = $Osdk.Instance<KotobaComponent, OPTIONS, K>;
+    K extends keyof CommandsSchemeEntry.Props = keyof CommandsSchemeEntry.Props,
+  > = $Osdk.Instance<CommandsSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KotobaComponent.Props = keyof KotobaComponent.Props,
+    K extends keyof CommandsSchemeEntry.Props = keyof CommandsSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KotobaComponent extends $ObjectTypeDefinition {
+export interface CommandsSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KotobaComponent';
-  primaryKeyApiName: 'componentId';
+  apiName: 'CommandsSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KotobaComponent.ObjectSet;
-    props: KotobaComponent.Props;
-    linksType: KotobaComponent.Links;
-    strictProps: KotobaComponent.StrictProps;
-    requiredProps: 'componentId';
-    apiName: 'KotobaComponent';
-    description: 'A compiled Kotoba component (WASM) in the dist directory, built JVM-free for browser or nbb hosts.';
-    displayName: 'Kotoba Component';
+    objectSet: CommandsSchemeEntry.ObjectSet;
+    props: CommandsSchemeEntry.Props;
+    linksType: CommandsSchemeEntry.Links;
+    strictProps: CommandsSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'CommandsSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (COMMANDS).';
+    displayName: 'COMMANDS Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +166,39 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      declaringProfile: $ObjectMetadata.Link<RepositoryProfile, false>;
-      verificationGates: $ObjectMetadata.Link<ParityGate, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<CommandsConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<CommandsReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'componentId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BuildTimestamp'
+       *   display name: 'CanonicalParentScheme'
        */
-      buildTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentId'
+       *   display name: 'CanonicalTargetId'
        */
-      componentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentName'
+       *   display name: 'CodebookDigest'
        */
-      componentName: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +226,33 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParityVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      parityVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceNamespace'
+       *   display name: 'RevisionLabel'
        */
-      sourceNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetFormat'
+       *   display name: 'SchemeCode'
        */
-      targetFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface KotobaComponent extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.KotobaComponent';
+    rid: 'ri.CommandsSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'componentId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const KotobaComponent = {
+export const CommandsSchemeEntry = {
   type: 'object',
-  apiName: 'KotobaComponent',
+  apiName: 'CommandsSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'componentId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KotobaComponent',
+    rid: 'ri.CommandsSchemeEntry',
   },
-} satisfies KotobaComponent & { internalDoNotUseMetadata: { rid: string } } as KotobaComponent;
+} satisfies CommandsSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as CommandsSchemeEntry;
